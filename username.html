@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Username Validation System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 360px;
+        }
+        h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        #result {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: none;
+        }
+        .valid {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .invalid {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Username Validator</h2>
+        <input type="text" id="usernameInput" placeholder="Enter a username">
+        <button onclick="validateUsername()">Validate Username</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        function validateUsername() {
+            const username = document.getElementById("usernameInput").value;
+            const resultBox = document.getElementById("result");
+            resultBox.style.display = "block";
+
+            // Condition 1: Must contain at least 5 characters
+            if (username.length < 5) {
+                showResult(false, "Invalid: Username must contain at least 5 characters.");
+                return;
+            }
+
+            // Condition 2: Must not contain spaces (checked via loop and string indexing)
+            for (let i = 0; i < username.length; i++) {
+                if (username[i] === " ") {
+                    showResult(false, "Invalid: Username must not contain spaces.");
+                    return;
+                }
+            }
+
+            // Condition 3: Must start with an alphabet (A-Z or a-z)
+            const firstChar = username[0];
+            const isAlphabet = (firstChar >= 'A' && firstChar <= 'Z') || (firstChar >= 'a' && firstChar <= 'z');
+            if (!isAlphabet) {
+                showResult(false, "Invalid: Username must start with an alphabet.");
+                return;
+            }
+
+            // Condition 4: Must contain at least one number (0-9)
+            let hasNumber = false;
+            for (let i = 0; i < username.length; i++) {
+                if (username[i] >= '0' && username[i] <= '9') {
+                    hasNumber = true;
+                    break;
+                }
+            }
+            if (!hasNumber) {
+                showResult(false, "Invalid: Username must contain at least one number.");
+                return;
+            }
+
+            // Condition 5: Must not end with a number
+            const lastChar = username[username.length - 1];
+            if (lastChar >= '0' && lastChar <= '9') {
+                showResult(false, "Invalid: Username must not end with a number.");
+                return;
+            }
+
+            // All conditions passed
+            showResult(true, "Valid Username! All conditions are met.");
+        }
+
+        function showResult(isValid, message) {
+            const resultBox = document.getElementById("result");
+            resultBox.textContent = message;
+            resultBox.className = isValid ? "valid" : "invalid";
+        }
+    </script>
+
+</body>
+</html>

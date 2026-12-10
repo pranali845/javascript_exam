@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Electricity Bill Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Smart Electricity Bill Calculator</h2>
+
+        <label>Enter Units Consumed:</label>
+
+        <input type="number" id="units"
+               placeholder="Enter electricity units">
+
+        <br>
+
+        <button onclick="calculateBill()">
+            Calculate Bill
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        function calculateBill() {
+
+            let units = Number(document.getElementById("units").value);
+            let bill = 0;
+            let surcharge = 0;
+
+            if (document.getElementById("units").value === "" || units < 0) {
+                alert("Please enter valid units");
+                return;
+            }
+
+            // Electricity bill calculation
+
+            if (units <= 100) {
+                bill = units * 2;
+            }
+            else if (units <= 200) {
+                bill = (100 * 2) + (units - 100) * 3;
+            }
+            else {
+                bill = (100 * 2) + (100 * 3) + (units - 200) * 5;
+            }
+
+            // 5% surcharge
+
+            if (bill > 1000) {
+                surcharge = bill * 0.05;
+            }
+
+            let total = bill + surcharge;
+
+            document.getElementById("result").innerHTML =
+                "<hr>" +
+                "<h3>Electricity Bill Details</h3>" +
+                "Units Consumed: " + units + "<br><br>" +
+                "Electricity Charges: ₹" + bill.toFixed(2) + "<br><br>" +
+                "Surcharge: ₹" + surcharge.toFixed(2) + "<br><br>" +
+                "<b>Final Bill: ₹" + total.toFixed(2) + "</b>";
+        }
+
+    </script>
+
+</body>
+</html>

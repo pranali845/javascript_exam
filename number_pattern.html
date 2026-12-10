@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Pattern Challenge</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        input {
+            padding: 8px;
+            font-size: 16px;
+            width: 80px;
+            margin-right: 10px;
+        }
+        button {
+            padding: 9px 16px;
+            font-size: 16px;
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #218838;
+        }
+        pre {
+            text-align: left;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            font-size: 18px;
+            margin-top: 20px;
+            min-height: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Number Pattern Challenge</h2>
+        <label for="numInput">Enter n: </label>
+        <input type="number" id="numInput" value="5" min="1">
+        <button onclick="generatePattern()">Print Pattern</button>
+        
+        <pre id="output"></pre>
+    </div>
+
+    <script>
+        function generatePattern() {
+            const n = parseInt(document.getElementById("numInput").value);
+            const outputBox = document.getElementById("output");
+
+            if (isNaN(n) || n <= 0) {
+                outputBox.textContent = "Please enter a valid positive number.";
+                return;
+            }
+
+            let pattern = "";
+
+            // Outer loop controls the number of rows (1 to n)
+            for (let i = 1; i <= n; i++) {
+                // Inner loop prints numbers from 1 up to the current row number i
+                for (let j = 1; j <= i; j++) {
+                    pattern += j;
+                }
+                pattern += "\n"; // Move to the next line after each row
+            }
+
+            outputBox.textContent = pattern;
+        }
+
+        // Generate default pattern for n = 5 on page load
+        window.onload = generatePattern;
+    </script>
+
+</body>
+</html>

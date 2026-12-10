@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Analyzer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+        }
+        .container {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 450px;
+        }
+        h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-bottom: 12px;
+            box-sizing: border-box;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .results {
+            margin-top: 20px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            line-height: 1.8;
+        }
+        .results span {
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Word Analyzer</h2>
+        <input type="text" id="sentenceInput" value="JavaScript is easy to learn" placeholder="Enter a sentence">
+        <button onclick="analyzeSentence()">Analyze Sentence</button>
+
+        <div class="results" id="outputBox"></div>
+    </div>
+
+    <script>
+        function analyzeSentence() {
+            const sentence = document.getElementById("sentenceInput").value;
+            const outputBox = document.getElementById("outputBox");
+
+            if (sentence.trim() === "") {
+                outputBox.innerHTML = "Please enter a valid sentence.";
+                return;
+            }
+
+            let charCountNoSpaces = 0;
+            let vowels = 0;
+            let consonants = 0;
+            let spaces = 0;
+            let reversedSentence = "";
+
+            const vowelList = "aeiouAEIOU";
+
+            // Loop through each character of the sentence
+            for (let i = 0; i < sentence.length; i++) {
+                let ch = sentence[i];
+
+                // 4. Count spaces vs 1. Characters excluding spaces
+                if (ch === " ") {
+                    spaces++;
+                } else {
+                    charCountNoSpaces++;
+                }
+
+                // Check if character is an alphabet (A-Z or a-z)
+                if ((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z')) {
+                    // 2. Count vowels vs 3. Count consonants
+                    if (vowelList.indexOf(ch) !== -1) {
+                        vowels++;
+                    } else {
+                        consonants++;
+                    }
+                }
+            }
+
+            // 5. Print the sentence in reverse order
+            for (let i = sentence.length - 1; i >= 0; i--) {
+                reversedSentence += sentence[i];
+            }
+
+            // 6. Identify the longest word in the sentence
+            let words = sentence.trim().split(" ");
+            let longestWord = "";
+
+            for (let i = 0; i < words.length; i++) {
+                if (words[i].length > longestWord.length) {
+                    longestWord = words[i];
+                }
+            }
+
+            // Display all results
+            outputBox.innerHTML = `
+                <div>1. Characters (excluding spaces): <span>${charCountNoSpaces}</span></div>
+                <div>2. Number of vowels: <span>${vowels}</span></div>
+                <div>3. Number of consonants: <span>${consonants}</span></div>
+                <div>4. Number of spaces: <span>${spaces}</span></div>
+                <div>5. Reversed sentence: <span>${reversedSentence}</span></div>
+                <div>6. Longest word: <span>${longestWord}</span></div>
+            `;
+        }
+
+        // Automatically run for the default example on page load
+        window.onload = analyzeSentence;
+    </script>
+
+</body>
+</html>

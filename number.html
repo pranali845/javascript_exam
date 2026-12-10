@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number Classification System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background-color: white;
+            width: 400px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin: 15px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 20px;
+            text-align: left;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Number Classification System</h2>
+
+        <input type="number" id="num" placeholder="Enter a number" step="1">
+
+        <br>
+
+        <button onclick="classifyNumber()">Check Number</button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        function classifyNumber() {
+
+            let num = Number(document.getElementById("num").value);
+
+            if (document.getElementById("num").value === "" || !Number.isInteger(num)) {
+                alert("Please enter a valid integer!");
+                return;
+            }
+
+            let output = "";
+
+            // Positive, Negative or Zero
+
+            if (num > 0) {
+                output += "Number is Positive<br>";
+            }
+            else if (num < 0) {
+                output += "Number is Negative<br>";
+            }
+            else {
+                output += "Number is Zero<br>";
+            }
+
+            // Even or Odd
+
+            if (num !== 0) {
+                if (num % 2 === 0) {
+                    output += "Number is Even<br>";
+                }
+                else {
+                    output += "Number is Odd<br>";
+                }
+            }
+
+            // Divisible by both 3 and 5
+
+            if (num % 3 === 0 && num % 5 === 0) {
+                output += "Divisible by both 3 and 5<br>";
+            }
+            else {
+                output += "Not divisible by both 3 and 5<br>";
+            }
+
+            // Number of digits
+
+            let digits = Math.abs(num).toString().length;
+
+            if (digits === 2) {
+                output += "Two-digit Number<br>";
+            }
+            else if (digits === 3) {
+                output += "Three-digit Number<br>";
+            }
+            else {
+                output += "Other Number<br>";
+            }
+
+            document.getElementById("result").innerHTML =
+                "<hr><h3>Result:</h3>" + output;
+
+        }
+
+    </script>
+
+</body>
+</html>

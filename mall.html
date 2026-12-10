@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Mall Billing System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            padding: 25px 35px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 500px;
+            max-width: 100%;
+        }
+        h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .receipt {
+            margin-top: 20px;
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            border: 1px dashed #333;
+            display: none;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+        th, td {
+            text-align: left;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        .summary {
+            text-align: right;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        .final-total {
+            font-size: 18px;
+            font-weight: bold;
+            color: #28a745;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Shopping Mall Billing System</h2>
+        <button onclick="generateBill()">Start New Bill</button>
+        <div class="receipt" id="receiptBox"></div>
+    </div>
+
+    <script>
+        function generateBill() {
+            // 1. Accept customer name and number of products
+            let customerName = prompt("Enter Customer Name:");
+            if (!customerName || customerName.trim() === "") {
+                alert("Customer name is required.");
+                return;
+            }
+
+            let numProducts = parseInt(prompt("Enter number of products purchased:"));
+            if (isNaN(numProducts) || numProducts <= 0) {
+                alert("Please enter a valid number of products.");
+                return;
+            }
+
+            let items = [];
+            let totalAmount = 0;
+
+            // 2. Loop to accept details for each product
+            for (let i = 1; i <= numProducts; i++) {
+                let productName = prompt(`Product ${i} - Enter Product Name:`) || `Item ${i}`;
+                let productPrice = parseFloat(prompt(`Product ${i} (${productName}) - Enter Price (₹):`));
+                let quantity = parseInt(prompt(`Product ${i} (${productName}) - Enter Quantity:`));
+
+                if (isNaN(productPrice) || productPrice < 0 || isNaN(quantity) || quantity <= 0) {
+                    alert("Invalid price or quantity entered. Please re-enter this product.");
+                    i--; // Repeat current iteration
+                    continue;
+                }
+
+                let itemTotal = productPrice * quantity;
+                totalAmount += itemTotal;
+
+                items.push({
+                    name: productName,
+                    price: productPrice,
+                    qty: quantity,
+                    subtotal: itemTotal
+                });
+            }
+
+            // 3. Apply discounts based on total bill
+            // (Update these thresholds and percentages if your exam table specifies different slabs)
+            let discountRate = 0;
+            if (totalAmount >= 5000) {
+                discountRate = 20; // 20% discount for ₹5,000 and above
+            } else if (totalAmount >= 2000) {
+                discountRate = 10; // 10% discount for ₹2,000 to ₹4,999
+            } else if (totalAmount >= 1000) {
+                discountRate = 5;  // 5% discount for ₹1,000 to ₹1,999
+            }
+
+            let discountAmount = (totalAmount * discountRate) / 100;
+            let finalPayable = totalAmount - discountAmount;
+
+            // 4. Display formatted receipt on the page
+            let rowsHTML = "";
+            for (let i = 0; i < items.length; i++) {
+                rowsHTML += `
+                    <tr>
+                        <td>${items[i].name}</td>
+                        <td>₹${items[i].price.toFixed(2)}</td>
+                        <td>${items[i].qty}</td>
+                        <td>₹${items[i].subtotal.toFixed(2)}</td>
+                    </tr>
+                `;
+            }
+
+            const receiptBox = document.getElementById("receiptBox");
+            receiptBox.style.display = "block";
+            receiptBox.innerHTML = `
+                <h3 style="text-align:center; margin-top:0;">TAX INVOICE / RECEIPT</h3>
+                <p><strong>Customer Name:</strong> ${customerName}</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${rowsHTML}
+                    </tbody>
+                </table>
+                <div class="summary">
+                    <div>Total Bill: <strong>₹${totalAmount.toFixed(2)}</strong></div>
+                    <div>Discount (${discountRate}%): <strong>- ₹${discountAmount.toFixed(2)}</strong></div>
+                    <div class="final-total">Final Payable Amount: ₹${finalPayable.toFixed(2)}</div>
+                </div>
+            `;
+        }
+    </script>
+
+</body>
+</html>
